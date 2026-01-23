@@ -136,8 +136,8 @@ func GetFileInfo(relativePath string) (*FileInfo, error) {
 	stat := info.Sys().(*syscall.Stat_t)
 
 	return &FileInfo{
-		CreatedAt:  time.Unix(stat.Birthtimespec.Sec, stat.Birthtimespec.Nsec),
-		ModifiedAt: info.ModTime(),
+		CreatedAt:  getCreatedTime(stat),
+		ModifiedAt: getModifiedTime(stat),
 	}, nil
 }
 
